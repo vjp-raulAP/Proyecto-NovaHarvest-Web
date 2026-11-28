@@ -74,10 +74,8 @@ Así lo tenía antes las Páginas HTML
 
 ### 3. Etiquetas de código.
 
-**Copia de tu proyecto un ejemplo de cada: expresión implícita,
-expresión explícita, bloque @{ }, @@ y comentario @* *@, junto con el HTML que genera
-cada uno (código fuente de la página). ¿Por qué info@novaharvest.es no necesita @@ y
-@novaharvest sí?**
+**Copia de tu proyecto un ejemplo de cada: expresión implícita, expresión explícita, bloque `@{ }, @@ y comentario @* *@`, junto con el HTML que genera
+cada uno (código fuente de la página). ¿Por qué info@novaharvest.es no necesita @@ y @novaharvest sí?**
 
 **a. Expresión implícita**
 
@@ -93,8 +91,11 @@ El HTML generado sería este.
 
 ![HTML de /status](img/cap7.png)
 
+**Nota:** En `Servidor:667bcc709816`, esa numeración es la que Docker asigan al identificador del contenedor al hacer `dotnet run`
+
 **b. Expresión Explícita**
- Hay que localizar en los archivos `.cshtml` una expresión escrita con `@(...)`. En el proyecto pongo como ejemplo. en /Pages/Surplus.cshtml
+
+Hay que localizar en los archivos `.cshtml` una expresión escrita con `@(...)`. En el proyecto pongo como ejemplo. en /Pages/Surplus.cshtml
 
 Código Razor:
 
@@ -111,17 +112,23 @@ El HTML generado sería.
  
  Cada vez que he usado  @{ ---} se ejecuta como bloque de código.
 
- por ejemplo,
+ por ejemplo.
+
+ 
+El el proyecto queda así
+
  ```cshtml
 @{
     ViewData["Title"] = "Estado del servidor";
 }
 ```
-captura en el proyecto 
+
 ![alt text](img/cap10.png)
 
 **d. caracter @@**
+
 En el proyecto lo he usado en "About.cshtml" por ejemplo. es para  escapar la @.
+
 ```cshtml
  <p>Escríbenos a info@novaharvest.es o síguenos en @@novaharvest</p>
 ```
@@ -150,21 +157,24 @@ Comprobacion que no se ve el comentario.
 ![/Surplus](img/cap14.png)
 
 **¿Por qué info@novaharvest.es no necesita @@ y @novaharvest sí?**
+
 En `info@novaharvest.es`, el símbolo `@` está precedido por texto, así que Razor lo reconoce como parte de una dirección de correo. Sin embargo, en `@novaharvest` aparece al principio y Razor puede confundirlo con una expresión de C#. Por eso se escribe `@@` cuando queremos mostrar una arroba sin que Razor la interprete como código.
 
 
 ### 4. Sintaxis.
- Haz estos dos cambios en Surplus.cshtml (y deshazlos después): escribe
+
+**Haz estos dos cambios en Surplus.cshtml (y deshazlos después): escribe
 @Model.SurplusPrize en lugar de @Model.SurplusPrice, y escribe
 @Model.Surplus.PricePerKg * 0.7m en alguna línea. Copia lo que ocurre en cada caso
 (el error de dotnet build o el HTML generado). ¿Por qué el primero no compila y el
-segundo sí, aunque el resultado esté mal? ¿Cómo se corrige el segundo?
+segundo sí, aunque el resultado esté mal? ¿Cómo se corrige el segundo?**
 
-Al hacer la sustitución que el enuciado pide, cambio ` <p>Precio con descuento: @Model.PrecioExcedente.ToString("C")</p>` por `<p>Precio con descuento: @Model.SurplusPrize.ToString("C")</p>`ya que no usé el mismo nombre de las variables. Al ejecutar `dotnet run`, me genera  `error CS1061: "SurplusModel" no contiene una definición para "SurplusPrize" ni un método de extensión accesible "SurplusPrize" que acepte un primer argumento del tipo "SurplusModel" (¿falta alguna directiva using o una referencia de ensamblado?)`.  Este error al compilar debido a que  al buscar el nombre de la variable definida en `Surplus.cshtml.cs`no encuentra esa variable.
+Al hacer la sustitución que el enuciado pide, cambio ` <p>Precio con descuento: @Model.PrecioExcedente.ToString("C")</p>` por `<p>Precio con descuento: @Model.SurplusPrize.ToString("C")</p>`ya que no usé el mismo nombre de las variables. Al ejecutar `dotnet run`, me genera ⚠️ `error CS1061: "SurplusModel" no contiene una definición para "SurplusPrize" ni un método de extensión accesible "SurplusPrize" que acepte un primer argumento del tipo "SurplusModel" (¿falta alguna directiva using o una referencia de ensamblado?)`.  Este error al compilar debido a que  al buscar el nombre de la variable definida en `Surplus.cshtml.cs`no encuentra esa variable.
 
 ![SurplusPrize](img/cap15.png)
 
 Si añadimos en mi caso `@Model.Excedente.PricePerKg * 0.7m` como prueba  en la linea justo debajo de lo que he probado anteriormente. Ejecuto `dotnet build`y me compila sin problemas. 
+
 ![Excedente.PricePerKg](img/cap16.png)
 
 Compruebo el HTML generado y me aparece en Excedente `Prueba pregunta4: 3,20 * 0.7` debido a que Razor  lo separa en 2. Según los apuntes. primero coge como C# `@Model.Excedente.PricePerKg` y luego coge  la multiplicación con texto normal `*0.7m`. Por ese motivo no realiza la multiplicación en este caso. Para corregirlo sería metiendolo todo entre parentesis `@(Model.Excedente.PricePerKg * 0.7m)`
@@ -172,15 +182,15 @@ Compruebo el HTML generado y me aparece en Excedente `Prueba pregunta4: 3,20 * 0
 ![Excedente.PricePerKg](img/cap17.png)
 
 Quedaría así Corregido 
+
 ![Excedente.PricePerKg](img/cap18.png)
 
 ![Prueba excedente](img/cap19.png)
 
 
 ### 5. Efectos en el documento. 
-Compara cómo se ve la nota del productor en pantalla y en el
-código fuente de /surplus. ¿Qué ha hecho Razor y por qué? ¿Qué podría pasar si usaras
-@Html.Raw y la nota la escribiera un usuario malintencionado? 
+**Compara cómo se ve la nota del productor en pantalla y en el
+código fuente de /surplus. ¿Qué ha hecho Razor y por qué?** 
 
 Lo primero que hago es hacer la prueba sin `@Html.Raw` y debajo  con `@Html.Raw` el resultado obtenido es que en el primero, Razor muestra la nota pero convierte los caracteres especiales en HTML para evitar que se interpreten como código HTML. En la segunda opción `<p>Nota del productor: @Html.Raw(Model.Excedente.Note ?? "Sin observaciones")</p>` . Html.Raw muestra el contenido sin realizar esa conversion. Por eso el navegador puede interpretarlas.
 
@@ -188,12 +198,15 @@ Lo primero que hago es hacer la prueba sin `@Html.Raw` y debajo  con `@Html.Raw`
 
 
 **¿Qué podría pasar si utilizáramos @Html.Raw y la nota la escribiera un usuario malintencionado?**
+
 Un usuario podría introducir código HTML o JavaScript malicioso. Al utilizar Html.Raw, ese código podría ejecutarse en el navegador de otros visitantes, provocando un ataque XSS (Cross-Site Scripting).
 
 **Copia el elemento de los días y el botón en los escenarios A, C y D, y explica por qué a veces el atributo class o**
 **disabled no aparece.**
 
-**Escenario A** No se modifica ningún dato. La página debe mostrar el resultado inicial.
+**Escenario A** 
+
+No se modifica ningún dato. La página debe mostrar el resultado inicial.
 
 ![escenario a](img/cap21.png)
 
@@ -209,6 +222,7 @@ Esto ocurre porque Razor tiene un comportamiento especial: cuando el valor de un
 
 
 **Escenario C:** 
+
 ReservedKg = 343. Los kilos disponibles son 0, no hay cajas ni kilos sueltos, el valor del excedente es 0,00 €, el estado es «Agotado» y el botón aparece deshabilitado.
 
 ![escenario c](img/cap24.png)
@@ -225,7 +239,9 @@ Comprobación
 El boton aparece desabilitado y en nos aparece en en DevTools `<button disabled="disabled">Reservar</button>` porque no quedan kilos.
 
 
-**escenario D** . Cambiar la fecha de cosecha para que sea de hace 6 días.
+**escenario D** 
+
+ Cambiar la fecha de cosecha para que sea de hace 6 días.
 
 ![escenario d](img/cap27.png)
 
@@ -264,7 +280,7 @@ Cuando el valor de la expresión es null, Razor no muestra el atributo `class="u
 
   ![pregunta 6](img/cap32.png)
 
- Porque en /Ticket.cshtml tengo configurado `@page "/ticket"`con lo que la URL donde Razor va a renderizar la Página es `localhost:8080/Ticket` y ponemos otra ruta qno sea esa mnos dará el `error 404`
+ Porque en /Ticket.cshtml tengo configurado `@page "/ticket"`con lo que la URL donde Razor va a renderizar la Página es `localhost:8080/Ticket` y ponemos otra ruta que no sea esa nos dará el `error 404`
 
 ![pregunta 6](img/cap33.png)
  
@@ -310,9 +326,9 @@ La división podría devolver un resultado con decimales. Por ejemplo:
 Esto indicaría 8,6 cajas, pero no podemos preparar una caja incompleta si queremos contar únicamente las cajas completas. Para conseguirlo tendríamos que redondear hacia abajo o utilizar una conversión a entero.
 
 ### 8. Cultura.
- Quita UseRequestLocalization("es-ES") (y vuelve a ponerlo al terminar). Copia lo que muestran los precios de /surplus y la fecha de / con Docker y con dotnet run. Explica las diferencias y por qué esa línea las elimina.
+**Quita `UseRequestLocalization("es-ES")` (y vuelve a ponerlo al terminar). Copia lo que muestran los precios de /surplus y la fecha de / con Docker y con dotnet run. Explica las diferencias y por qué esa línea las elimina.**
 
- UseRequestLocalization("es-ES") es la localización que lo he usado para que al generar las páginas nos ponga la moneda del pais y el dia en el idioma al que hemos especificado. está en `Program.cs`
+UseRequestLocalization("es-ES") es la localización que lo he usado para que al generar las páginas nos ponga la moneda del pais y el dia en el idioma al que hemos especificado. está en `Program.cs`
 
 ![pregunta 8](img/cap34.png)
 
@@ -335,7 +351,8 @@ Con `dotnet run`: la aplicación se ejecuta directamente en Windows y normalment
 Con `Docker`: la aplicación se ejecuta dentro de un contenedor Linux, que puede tener otra configuración regional.
 
 ### 9. Ámbito.
- Cambia temporalmente el contador de /status por una variable local en un @{ } de la página y recarga varias veces: ¿qué ves y por qué? Con SiteStats, 
+
+**Cambia temporalmente el contador de /status por una variable local en un @{ } de la página y recarga varias veces: ¿qué ves y por qué? Con SiteStats.**
 
 Para desarrollar el ejemplo. voy a poner el contador a 0 como lo hicimos en el proyecto de clase en /Status.cshtml debajo del ViwData. y en `visitas desde arranque`voy a indicarle que coja `@Visist`.Esa variable la he creado dentro de `@{ }`de manera local y el layout no puede acceder a dicha varible. de tal manera que al recargar la pagina varias veces la hora cambia pero el el número de visitas siempre se que da a 1.Lariable empieza en 0 y al pasar por ella incrementa una vez el contador. Al volver a cargar la página, vuelve el contador a empezar desde 0
 
@@ -349,24 +366,27 @@ Para que el contador funcione como es debido al recargar la página. Necesitamos
 
 ![pregunta 9](img/cap41.png)
 
-¿qué ve otro navegador, y qué pasa tras docker compose restart backend?
+**¿qué ve otro navegador, y qué pasa tras docker compose restart backend?**
+
 si ejecutas `docker compose restart`se reinicia el contador ya que se reinicia el contenedor  y la variable se vuelve a poner a 0 debido a que es una variable estática.
 
- ¿Por qué el layout no puede leer una variable declarada en Status.cshtml, y cómo le llega entonces el título?
+**¿Por qué el layout no puede leer una variable declarada en Status.cshtml, y cómo le llega entonces el título?**
 
- Tanto `_Layout.cshtml` como `Status.cshtml` son diferentes páginas . si declaro de modo local una variable en `Status.cshtml` en @ { } . En `_Layout.cshtml`no va a poder acceder.
+Tanto `_Layout.cshtml` como `Status.cshtml` son diferentes páginas . si declaro de modo local una variable en `Status.cshtml` en @ { } . En `_Layout.cshtml`no va a poder acceder.
 
 
 ### 10. PageModel.
- ¿Qué has puesto en SurplusModel y qué en Surplus.cshtml, y por qué? 
- En `SurplusModel.cshtml.cs`. He puesto el archivo c# donde contiene la lógica de la página de `Excedentes` que voy a utilizar en `Surplus.chtml`. Declaro las clase y las constantes que voy a usar e incluso el `OnGet()` donde se ejecuta los calculo cunado accedo a la página. 
 
- En  `SuperplusModel.cshtml` tengo el HTML donde cogerá los cáculos de `SuperplusModel.cshtml.cs`y el `_Layout.cshtml`y crearan la página que visualizará el usuario.
+**¿Qué has puesto en SurplusModel y qué en Surplus.cshtml, y por qué?** 
+En `SurplusModel.cshtml.cs`. He puesto el archivo c# donde contiene la lógica de la página de `Excedentes` que voy a utilizar en `Surplus.chtml`. Declaro las clase y las constantes que voy a usar e incluso el `OnGet()` donde se ejecuta los calculo cunado accedo a la página. 
+
+En  `SurplusModel.cshtml` tengo el HTML donde cogerá los cáculos de `SurplusModel.cshtml.cs`y el `_Layout.cshtml`y crearan la página que visualizará el usuario.
 
  [pregunta 10](img/cap42.png)
  
- Cita un cálculo concreto. Si cargas /surplus tres veces, ¿cuántos objetos SurplusModel se crean y cuánto vive cada uno? 
- Si cargo `/Surplus`tres veces , se crean 3 objetos `SurplusModel`. Se genera uno por cada petición. Cada objeto vive durante le tiempo que dura el procesamiento de la petición. 
+Cita un cálculo concreto. Si cargas /surplus tres veces, ¿cuántos objetos SurplusModel se crean y cuánto vive cada uno? 
+Si cargo `/Surplus`tres veces , se crean 3 objetos `SurplusModel`. Se genera uno por cada petición. Cada objeto vive durante le tiempo que dura el procesamiento de la petición. 
+
  Si tomamos como  ejemplo 
  ```
     KilosDisponibles = Excedente.AvailableKg - Excedente.ReservedKg;
@@ -377,7 +397,8 @@ si ejecutas `docker compose restart`se reinicia el contador ya que se reinicia e
  343-120 = 223 kg disponible
 
  
- ¿Y el contador de SiteStats?
+ **¿Y el contador de SiteStats?**
+ 
  El contador SiteStats.Visits funciona de forma diferente a SurplusModel. Si cargas /surplus 3 veces . se crean 3 objetos SurplusModel. pero el contador no se reinicia en cada petición por que es una propiedad `statica`. 
 
  SiteStats.Visits: es compartido por todas las peticiones y conserva su valor mientras el proceso de la aplicación siga activo.
