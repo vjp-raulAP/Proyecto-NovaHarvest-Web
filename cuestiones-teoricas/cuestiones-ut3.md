@@ -1,32 +1,39 @@
 ### 1. De .cshtml a HTML.
-**Explica qué le pasa a Surplus.cshtml desde que haces dotnet
-build hasta que el navegador recibe el HTML. Compila con dotnet build
+Explica qué le pasa a Surplus.cshtml desde que haces dotnet build hasta que el navegador recibe el HTML. Compila con dotnet build
 -p:EmitCompilerGeneratedFiles=true, busca la clase generada para Status.cshtml y
-copia un WriteLiteral y un Write: ¿de qué parte de tu .cshtml sale cada uno? ¿Por qué
-no hay ningún .cshtml dentro del contenedor? ¿En qué ensamblado acaban las páginas, y en cuál acababan antes de .NET 6?**
+copia un WriteLiteral y un Write: ¿de qué parte de tu .cshtml sale cada uno?  
 
 Al ejecutar el comando `dotnet build -p:EmitCompilerGeneratedFiles=true`, el proyecto se compila y se genera el archivo `NovaHarvest.Web.dll`.
 
 ![Archivos generados por Razor](img/cap1.png)
 
-Durante la compilación, Razor transforma los archivos `.cshtml` en código C# y los compila. Para comprobarlo, he buscado los archivos generados dentro de la carpeta `obj/Debug/net10.0/generated`. Allí he encontrado las páginas con extensión `.g.cs`, como `Surplus_cshtml.g.cs` y `Status_cshtml.g.cs`.
+Durante la compilación, Razor transforma los archivos `.cshtml` en código C# y después los compila.
+Para comprobarlo, he buscado los archivos generados dentro de la carpeta `obj/Debug/net10.0/generated`. Allí he encontrado las páginas con extensión `.g.cs`, como `Surplus_cshtml.g.cs` y `Status_cshtml.g.cs`.
+
 ![Archivos generados por Razor](img/cap2.png)
+
 Dentro de estas clases generadas aparecen los métodos `WriteLiteral()` y `Write()`.
 
-El `WriteLiteral()` sale directamente del contenido HTML que he escrito en el archivo `.cshtml`, como las etiquetas y los textos.
+El método `WriteLiteral()` se usa para escribir el contenido HTML estático que he introducido en  `.cshtml`, como son las etiquetas y los textos.
 
-El `Write()` sale de las expresiones Razor que empiezan por `@`, como `@Model.ServerTime.ToString("dd/MM/yyyy HH:mm:ss")`, y muestra el valor obtenido de esa expresión.
+El método `Write()` sale de  Razor. Se usan para escribir contenido dinámico y  son las que  empiezan por `@`, como `@Model.ServerTime.ToString("dd/MM/yyyy HH:mm:ss")`Estas expresiones nos  muestran el valor obtenido de esa expresión.
+
 ![WriteLiteral](img/cap3.png)
+
+![WriteLiteral](img/cap3-2.png)
+
 Cuando el navegador solicita una página, ASP.NET Core ejecuta el código compilado de Razor y genera el HTML que finalmente recibe el navegador.
 
-No se ven `.cshtml` dentro del contenedor porque las páginas Razor ya se han transformado y compilado. La aplicación además usa el código compilado para ejecutarse, por lo que no necesita los archivos `.cshtml` originales.
+¿Por qué no hay ningún .cshtml dentro del contenedor?
+
+No se ven `.cshtml` dentro del contenedor porque las páginas Razor ya se han transformado y compilado el código en C#. La aplicación además usa el código compilado para ejecutarse mediante el archivo `NovaHarvest.Web.dll`, por lo que no necesita los archivos `.cshtml` originales para generar las páginas.
 
 
-**2. Tecnologías. Escribe la línea Precio de excedente: ... de tu página como se
-escribiría en PHP y en ASP clásico, y compárala con la tuya en Razor: ¿cómo marca cada
-una dónde empieza y dónde acaba el código? ¿Qué has ganado al pasar de los MapGet de
-UT2 a Razor Pages? Compara tu Program.cs de antes y de ahora. Añade también esa línea escrita en ERB (Ruby on Rails).**
 ### 2. Tecnologías
+
+**Escribe la línea Precio de excedente: ... de tu página como se escribiría en PHP y en ASP clásico, y compárala con la tuya en Razor: ¿cómo marca cada
+una dónde empieza y dónde acaba el código? ¿Qué has ganado al pasar de los MapGet de UT2 a Razor Pages? Compara tu Program.cs de antes y de ahora. Añade también esa línea escrita en ERB (Ruby on Rails).**
+
 
 En mi proyecto, la línea del precio en Razor es:
 
@@ -52,19 +59,22 @@ En ERB (Ruby on Rails):
 <p>Precio de excedente: <%= @precio_excedente %> € / kg</p>
 ```
 
-Cada tecnología utiliza diferentes marcas para indicar dónde empieza y termina el código. Razor utiliza `@` para introducir expresiones C#.
+Cada lenguaje tiene su propia forma de distinguir el código del HTML. En PHP se utilizan las etiquetas <?php y ?>, mientras que en ASP clásico se emplean <% y %>. En ERB se usa <%= para mostrar el resultado de una expresión y %> para cerrarla. En cambio, Razor utiliza el símbolo @ para indicar que empieza una expresión en C#, sin necesidad de añadir una etiqueta de cierre cuando se trata de una expresión sencilla.
 
-Al pasar de los `MapGet` de UT2 a Razor Pages he conseguido organizar mejor el proyecto, separando el HTML en archivos `.cshtml` y la lógica C# en archivos `.cshtml.cs`.
+Al pasar de los `MapGet` de UT2 a Razor Pages organizo mejor el proyecto, separando la presentación en archivos `.cshtml` y la lógica C# en archivos `.cshtml.cs`.
+
 Así lo tenía antes las Páginas HTML
+
 ![HTML sin Razor](img/cap4.png)
 
-Además, `Program.cs` ahora es más sencillo, porque solo necesita configurar los servicios y las rutas de Razor Pages.
+ `Program.cs` ahora es más sencillo ya que tiene menos código y es más limpio ya que ya que se encarga principalmente de preparar la aplicación y activar las páginas y sus rutas mediante Razor Pages.
 
 ![program.cs ahora](img/cap5.png)
 
 
 ### 3. Etiquetas de código.
- Copia de tu proyecto un ejemplo de cada: expresión implícita,
+
+**Copia de tu proyecto un ejemplo de cada: expresión implícita,
 expresión explícita, bloque @{ }, @@ y comentario @* *@, junto con el HTML que genera
 cada uno (código fuente de la página). ¿Por qué info@novaharvest.es no necesita @@ y
 @novaharvest sí?**
