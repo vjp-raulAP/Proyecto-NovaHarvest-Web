@@ -83,5 +83,4 @@ private const int LowStockKg = 50;
                 }
         }
     
-
 }
