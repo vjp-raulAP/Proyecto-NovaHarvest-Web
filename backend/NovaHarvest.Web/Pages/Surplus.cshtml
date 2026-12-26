@@ -7,37 +7,33 @@
 
  <h1>Excedente destacado</h1>
 
- <p>Producto: @Model.Excedente.Product</p>
+ <p>Producto: @Model.Surplus.Product</p>
 
- <p>Productor: @Model.Excedente.Producer</p>
+ <p>Productor: @Model.Surplus.Producer</p>
 
- <p>Precio original: @Model.Excedente.PricePerKg</p>
+ <p>Precio original: @Model.Surplus.PricePerKg.ToString("C")</p>
 
- <p>Cosecha: @Model.Excedente.HarvestDate.ToString("dd/MM/yyyy")</p>
+ <p>Cosecha: @Model.Surplus.HarvestDate.ToString("dd/MM/yyyy")</p>
 
- <p>Consumir antes del: @Model.FechaLimite.ToString("dd/MM/yyyy")</p>
+ <p>Consumir antes del: @Model.ConsumeBefore.ToString("dd/MM/yyyy")</p>
 
- <p>Precio con descuento: @Model.PrecioExcedente.ToString("C")</p>
+ <p>Precio con descuento: @Model.DiscountedPricePerKg.ToString("C")</p>
 
- <p>Prueba pregunta4: @(Model.Excedente.PricePerKg * 0.7m)</p>
+ <p class="@(Model.IsUrgent ? "urgent" : null)">Días para consumirlo: @Model.DaysToConsume</p>
 
- <p class="@(Model.EsUrgente ? "urgent" : null)">Días para consumirlo: @Model.DiasParaConsumir</p>
+ <p>Precio original: @Model.Surplus.PricePerKg.ToString("C") / kg</p>
 
- <p>Precio original: @Model.Excedente.PricePerKg.ToString("C") / kg</p>
+ <p>Precio de excedente: @Model.DiscountedPricePerKg.ToString("C") / kg</p>
 
- <p>Precio de excedente: @Model.PrecioExcedente.ToString("C") / kg</p>
+<p>Kilos disponibles: @Model.RemainingKg kg</p>
 
-<p>Kilos disponibles: @Model.KilosDisponibles kg</p>
+<p>@Model.FullBoxes cajas de 5 kg y @Model.LooseKg kg sueltos</p>
 
-<p>@Model.CajasDisponibles cajas de 5 kg y @Model.KilosSueltos kg sueltos</p>
+<p> Valor del excedente: @Model.TotalValue.ToString("C") </p>
 
-<p> Valor del excedente: @Model.ValorExcedente.ToString("C") </p>
+<p>Estado: @Model.Status</p>
 
-<p>Estado: @Model.EstadoExcedente</p>
-
-<p>Nota del productor: @(Model.Excedente.Note ?? "Sin observaciones")</p>
-
-<p>Nota del productor: @Html.Raw(Model.Excedente.Note ?? "Sin observaciones")</p>
+<p>Nota del productor: @(Model.Surplus.Note ?? "Sin observaciones")</p>
 
 @* boton aparece deshabilitado cuando el producto está agotado*@
-<button disabled="@(!Model.PuedeReservar)">Reservar</button>
+<button disabled="@(!Model.IsOutOfStock)">@Model.TextoBoton</button>
