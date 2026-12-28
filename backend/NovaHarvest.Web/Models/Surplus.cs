@@ -3,6 +3,9 @@ namespace NovaHarvest.Web.Models;
 public class Surplus
 
 {
+    public int Id { get; set; }
+
+    public string Category { get; set; } = "";
     public string Product { get; set;} = "";
     public string Producer { get; set; } = "";
 
