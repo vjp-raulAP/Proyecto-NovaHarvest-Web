@@ -13,17 +13,8 @@ private const int ShelfLifeDays = 7;
 
 private const int LowStockKg = 50;
 
-     public Surplus Surplus{ get; private set; } = new ()
-    {
-        Product = "Cereza Picota",
-        Producer = "Huerta Los Castaños",
-        Village = "Cabezuela del Valle",
-        HarvestDate = DateTime.Today.AddDays(-6),
-        AvailableKg = 343,
-        ReservedKg = 120,
-        PricePerKg = 3.20m,
-        Note = "<b>Recoger antes de las 14:00</b>"
-    };
+    public Surplus Surplus{ get; private set; } = null!;
+    
     public int RemainingKg { get; private set; }
 
     public DateTime ConsumeBefore { get; private set; }
@@ -47,8 +38,20 @@ private const int LowStockKg = 50;
     public string TextoBoton { get; private set; } = "";
 
     //Calculo de los kilos disponibles . Seria Availablekg-ReservedKg
-    public void OnGet()
+    public IActionResult OnGet(int id)
         {
+
+            //busco excedente por id
+            Surplus? surplus = Catalog.FindById(id);
+            //compruebo si existe. si no existe defuelve error 404
+            if (surplus is null)
+            {
+               return NotFound(); 
+            }
+
+            Surplus = surplus;
+
+            
             RemainingKg = Surplus.AvailableKg - Surplus.ReservedKg;
 
             ConsumeBefore = Surplus.HarvestDate.AddDays(ShelfLifeDays);
@@ -81,6 +84,7 @@ private const int LowStockKg = 50;
                 {
                     Status = "Disponible";
                 }
+         return Page();
         }
     
 }

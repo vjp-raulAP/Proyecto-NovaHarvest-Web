@@ -6,8 +6,8 @@ public static class Catalog
     public static readonly string[] Categories = [ "Fruta", "Frutos secos", "Hortalizas"];
     public static readonly string[] Villages = [ "Cabezuela del Valle", "Piornal", "Navaconcejo", "Cabezuela del Valle","Jerte", "Tornavacas"];
 
-    public static List<Surplus> Surplus { get; } = new()
-    {
+    public static List<Surplus> Surpluses { get; } = 
+    [
         new Surplus
         {
             Id = 1,
@@ -86,6 +86,14 @@ public static class Catalog
             PricePerKg = 6.00m,
             Note = null
         }
-    };
+    ];
+
+    ///<summary>
+    /// Buscar un excedente por su identificador "Id".
+    /// </summary>
+    
+    public static Surplus? FindById(int id) => Surpluses.FirstOrDefault(surplus => surplus.Id == id);
+
+    
 
 }
