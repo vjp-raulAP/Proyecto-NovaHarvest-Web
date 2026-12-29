@@ -19,4 +19,7 @@ public class Surplus
     public decimal PricePerKg {get; set; }
 
     public string? Note { get; set; }
+
+
+    public int RemainingKg => AvailableKg - ReservedKg;
 }
