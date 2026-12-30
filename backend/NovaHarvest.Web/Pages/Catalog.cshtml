@@ -16,7 +16,7 @@
             <th>Producto</th>
             <th>Categoría</th>
             <th>Pueblo</th>
-            <th>Kilos disponibles</th>
+            <th>Kilos restantes</th>
             <th>Precio por kg</th>
         </tr>
     </thead>
@@ -29,7 +29,7 @@
                 <td><a href="/surplus/@Model.Surpluses[i].Id">@Model.Surpluses[i].Product</a></td>
                 <td>@Model.Surpluses[i].Category</td>
                 <td>@Model.Surpluses[i].Village</td>
-                <td>@Model.Surpluses[i].AvailableKg</td>
+                <td>@Model.Surpluses[i].RemainingKg</td>
                 <td>@Model.Surpluses[i].PricePerKg</td>
             </tr>
         }
