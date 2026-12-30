@@ -1,3 +1,5 @@
+
+
 namespace NovaHarvest.Web.Models;
 
 
@@ -94,6 +96,95 @@ public static class Catalog
     
     public static Surplus? FindById(int id) => Surpluses.FirstOrDefault(surplus => surplus.Id == id);
 
-    
+    /// <summary>
+    ///  /// <param name="status"> Estado de execedentes</param>
+    /// <returns> Devuelve el nº de excedentes que cumpla el estado</returns>
+    /// </summary>
+   
+    public static int  CountByStatus(string status)
+    {
+        int count = 0;
+        foreach (Surplus surplus in Surpluses)
+        {
+            if(surplus.Status == status)
+            {
+                count++;
+            }
+        }
+        return count;
+    }
 
+    /// <summary>
+    /// Calculo valor total de todos los excedentes
+    ///  <returns>total</returns>
+    /// </summary>
+   
+    public static decimal CalulateTotalValue()
+    {
+        decimal total = 0;
+        foreach (Surplus surplus in Surpluses)
+        {
+            total += surplus.TotalValue;
+        }
+        return total;
+    }
+
+    /// <summary>
+    /// metodo encontrar el excedente e menor dia de consumo
+    /// </summary>
+    /// <returns>mostUrgent</returns>
+    public static Surplus? FindMostUrgent()
+    {
+        Surplus? mostUrgent = null;
+
+        foreach (Surplus surplus in Surpluses)
+        {
+            if(!surplus.IsOutOfStock && (mostUrgent == null || surplus.DaysToConsume < mostUrgent.DaysToConsume))
+            {
+                mostUrgent = surplus;
+            }
+        }
+        return mostUrgent;
+    }
+    /// <summary>
+    /// Metodo para filtrar por producto, categoria, pueblo o disponibilidad
+    /// </summary>
+    /// <param name="product"></param>
+    /// <param name="category"></param>
+    /// <param name="village"></param>
+    /// <param name="hideOutOfStock"></param>
+    /// <returns></returns>
+
+    public static List<Surplus> Filter(string? product, string? category, string? village, bool hideOutOfStock)
+    {
+        List<Surplus> filteredSurpluses = [];
+        foreach(Surplus surplus in Surpluses)
+        {
+            bool matches = true;
+
+            if (!string.IsNullOrWhiteSpace(product) && surplus.Product.IndexOf(product, StringComparison.OrdinalIgnoreCase) < 0)
+            {
+                matches = false;
+            }
+            if (!string.IsNullOrWhiteSpace(category) && surplus.Category != category)
+            {
+                matches = false;
+            }
+            if (!string.IsNullOrWhiteSpace(village) && surplus.Village != village)
+            {
+                matches = false;
+            }
+            if (hideOutOfStock && surplus.IsOutOfStock)
+            {
+                matches = false;
+            }
+
+            if (matches)
+            {
+                filteredSurpluses.Add(surplus);
+            }
+        }
+        return filteredSurpluses;
+    }
+    
 }

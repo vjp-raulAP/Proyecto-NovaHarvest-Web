@@ -2,7 +2,7 @@
 @model SurplusModel
 
 @{
-    ViewData["Title"] = "Excedente";
+    ViewData["Title"] = Model.Surplus.Product;
 }
 
  <h1>Excedente destacado</h1>
@@ -43,3 +43,6 @@
     <button>@Model.Surplus.TextoBoton</button>
 }
 
+<p>
+    <a asp-page="/Catalog" >Volver a Catalogo</a>
+</p>
