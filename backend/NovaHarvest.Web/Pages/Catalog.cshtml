@@ -8,6 +8,41 @@
 
 <h1>Catálogo de excedentes</h1>
 
+<form method="get">
+    <label for="product">Producto</label>
+    <input type="text" id="product" name="product" value="@Model.Product" />
+
+
+    <label for="category">Categoría</label>
+    <select id="category" name="category">
+        <option value="">Todas</option>
+        @foreach (string category in Model.Categories)
+        {
+            <option value="@category" selected="@(Model.Category == category)">@category</option>
+        }
+    </select>
+
+    <label for="village">Pueblo:</label>
+    <select id="village" name="village">
+        <option value="">Todos</option>
+        @foreach (string village in Model.Villages)
+        {
+            <option value="@village" selected="@(Model.Village == village)">@village</option>
+        }
+    </select>
+    <input type="checkbox" id="hideOutOfStock" name="hideOutOfStock" value="true"
+            checked="@Model.HideOutOfStock" />
+    <label for="hideOutOfStock">Ocultar agotados</label>        
+
+    <button type="submit">Buscar</button>
+</form>
+
+@if(!string.IsNullOrWhiteSpace(Model.Product))
+{
+    <p>Resultados para "@Model.Product": @Model.Surpluses.Count</p>
+}
+
+
 <table>
     <caption>Excedentes publicados</caption>
     <thead>

@@ -27,7 +27,7 @@ public static class Catalog
         {
             Id = 2,
             Product = "Castaña",
-            Category = "Frutos secos",
+            Category = "Frutos Secos",
             Producer = "Finca El Robledo",
             Village = "Piornal",
             HarvestDate = DateTime.Today.AddDays(-6),
