@@ -1,0 +1,13 @@
+@model string
+
+
+@switch (Model)
+{
+    case "Agotado": <span class="sold-out">Agotado</span>
+    break;
+    case "¡Ultimos kilos!": <span class="low-kilos">¡Últimos Kilos</span>
+    break;
+    default: <span class="available">Disponible</span>
+    break;
+
+}

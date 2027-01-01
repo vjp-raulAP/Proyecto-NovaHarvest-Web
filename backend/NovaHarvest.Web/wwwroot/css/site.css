@@ -68,3 +68,17 @@ footer {
 .urgent {
     font-weight: bold;
 }
+
+.sold-out{
+    color: red;
+    font-weight: bold;
+}
+
+.low-kilos{
+    color: orange;
+    font-weight: bold;
+}
+.available{
+    color: green;
+    font-weight: bold;
+}

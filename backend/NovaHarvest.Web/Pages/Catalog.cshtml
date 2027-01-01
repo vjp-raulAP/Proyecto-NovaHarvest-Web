@@ -6,6 +6,10 @@
     ViewData["Title"] = "Catálogo de excedentes";
 }
 
+@functions {
+    string FormatDays(int days) => days == 1 ? "1 día" : $"{days} días";
+}
+
 <h1>Catálogo de excedentes</h1>
 
 <form method="get">
@@ -53,6 +57,8 @@
             <th>Pueblo</th>
             <th>Kilos restantes</th>
             <th>Precio por kg</th>
+            <th>Días para consumir</th>
+            <th>Estado</th>
         </tr>
     </thead>
 
@@ -66,9 +72,17 @@
                 <td>@Model.Surpluses[i].Village</td>
                 <td>@Model.Surpluses[i].RemainingKg</td>
                 <td>@Model.Surpluses[i].PricePerKg</td>
+                <td class="@(Model.Surpluses[i].IsUrgent ? "urgent" : null)">
+                    @FormatDays(Model.Surpluses[i].DaysToConsume)
+                </td>
+                <td>
+                   
+                    <partial name="Shared/_SurplusStatus" model="@Model.Surpluses[i].Status" />
+                </td>
             </tr>
         }
     </tbody>
+
 
 
 </table>
