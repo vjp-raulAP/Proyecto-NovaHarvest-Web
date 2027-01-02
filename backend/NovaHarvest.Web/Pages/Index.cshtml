@@ -1,4 +1,5 @@
    @page
+   @model IndexModel
    @{
         ViewData["Title"]= "Inicio";
    }
@@ -13,3 +14,29 @@
         <p>También permite a los consumidores encontrar productos agrícolas locales y reducir el desperdicio alimentario.</p>
 
         <h1>Hoy es @DateTime.Now.ToString("dddd, d 'de' MMMM 'de' yyyy")</h1>
+
+        <h2>Resumen de excedentes</h2>
+        <p>Total de excedentes: @Model.TotalSurpluses</p>
+
+        <p>Disponibles: @Model.AvailableCount</p>
+
+        <p>Últimos kilos: @Model.LowKilosCount</p>
+
+        <p>Agotados: @Model.SoldOutCount</p>
+
+        <h3>Valor total del catálogo</h3>
+        <p>@Model.TotalValue.ToString("C")</p>
+
+        <h3>Excedente más urgente</h3>
+
+        @if (Model.MostUrgent != null)
+          {
+               <p>
+                    <a href="/Surplus/@Model.MostUrgent.Id">@Model.MostUrgent.Product</a>
+               </p>
+               <p>Dias para consumo: @Model.MostUrgent.DaysToConsume</p>
+          }
+          else
+          {
+           <p>No hay excedentes disponibles.</p>    
+          }

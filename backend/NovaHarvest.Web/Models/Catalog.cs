@@ -119,7 +119,7 @@ public static class Catalog
     ///  <returns>total</returns>
     /// </summary>
    
-    public static decimal CalulateTotalValue()
+    public static decimal CalculateTotalValue()
     {
         decimal total = 0;
         foreach (Surplus surplus in Surpluses)
